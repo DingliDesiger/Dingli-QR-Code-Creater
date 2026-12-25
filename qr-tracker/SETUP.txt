@@ -1,0 +1,37 @@
+QR TRACKER - SETUP (oru thadava mattum, about 15 minutes)
+
+STEP 1 - GOOGLE SHEET
+1. sheets.new open pannunga, sheet-ku "QR Tracker" nu peru vainga.
+2. Extensions > Apps Script open pannunga.
+3. Anga irukura code-a delete pannitu, google-sheet/Code.gs file-oda full code-a paste pannunga.
+4. Mela irukura ADMIN_PASSWORD la 'change-me' ku badhila unga password podunga. Save pannunga.
+5. Deploy > New deployment > gear icon > Web app.
+     Execute as: Me
+     Who has access: Anyone
+   Deploy click panni, permission allow pannunga.
+6. Kedaikura Web app URL-a copy pannunga (.../exec nu mudiyum).
+
+STEP 2 - GITHUB
+1. Pudhu repository create pannunga, peru: qr-tracker (Private-a irukalam).
+2. "uploading an existing file" click panni, indha folder-ku ULLA irukura ella files + folders-um
+   drag pannunga (api, lib, google-sheet, index.html, package.json, vercel.json).
+   MUKKIYAM: unga real password irukura code-a GitHub-la podaadhinga. Adhu Apps Script-la mattum irukanum.
+
+STEP 3 - VERCEL
+1. Add New > Project > qr-tracker repo Import pannunga.
+2. Environment Variables:
+     Name : SCRIPT_URL
+     Value: Step 1-la copy panna Web app URL
+3. Deploy. Kedaikura link dhaan unga QR Tracker app.
+
+STEP 4 - TEST
+1. App link-a open panni password podunga.
+2. Oru QR create panni phone-la scan pannunga.
+3. Reports tab-la Refresh click pannunga - scan varanum.
+
+NYABAGAM VECHUKONGA
+- Print panradhuku munnadi Vercel project peru / domain final pannunga. QR-kulla andha address dhaan irukum.
+  Project-a delete pannaalo, address maathinaalo print panna QR work aagadhu.
+- Apps Script code maathina: Deploy > Manage deployments > Edit > Version: New version > Deploy.
+  (New deployment kudutha URL maarum.)
+- Link maathina, pause panna - 1 minute-kulla ella phone-layum maarum.
