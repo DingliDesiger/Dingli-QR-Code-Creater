@@ -3,7 +3,7 @@
  * 1. Change ADMIN_PASSWORD below.
  * 2. Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone.
  */
-const ADMIN_PASSWORD = 'change-me';
+const ADMIN_PASSWORD = 'Dingli@2026';
 
 const QR = { name: 'QR Codes', head: ['Code', 'Name', 'Place', 'Goes to', 'Status', 'Created'] };
 const SCANS = { name: 'Scans', head: ['Time', 'Code', 'QR name', 'Place', 'City', 'Region', 'Country', 'Phone', 'Browser', 'First time'] };
@@ -18,7 +18,7 @@ function doPost(e) {
   try { b = JSON.parse(e.postData.contents); } catch (err) { return json_({ error: 'bad request' }); }
   if (b.action === 'scan') return json_(scan_(b));
   if (ADMIN_PASSWORD === 'change-me') return json_({ error: 'default-password' });
-  if (b.password !== ADMIN_PASSWORD) { Utilities.sleep(1000); return json_({ error: 'password' }); }
+  if (b.password !== Dingli@2026) { Utilities.sleep(1000); return json_({ error: 'password' }); }
   if (b.action === 'list') return json_(list_());
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
